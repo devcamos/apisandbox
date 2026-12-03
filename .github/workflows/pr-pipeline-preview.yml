@@ -1,0 +1,23 @@
+name: PR Intelligence pipeline preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+  pull-requests: write
+
+jobs:
+  report:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'preview/pr-intelligence-vnext'
+    uses: devonte-amos-apps/pr-intelligence/.github/workflows/pr-pipeline-checks.yml@377981e56eb44ab6018fdadf0413f22dd2e9079f
+    with:
+      tool-ref: 377981e56eb44ab6018fdadf0413f22dd2e9079f
+      expected-checks: |
+        lint-and-build
+        unit-tests
+        e2e-smoke
+        Vercel - API Sandbox E2E (preview)
